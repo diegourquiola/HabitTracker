@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Habit Tracker</h1>
+      <p id="today-date"></p>
+      <button id="add-btn">+ Add Habit</button>
+    </header>
+
+    <main id="habit-list"></main>
+
+    <!-- Add/Edit Modal -->
+    <div id="modal-overlay" class="hidden">
+      <div id="modal">
+        <h2 id="modal-title">Add Habit</h2>
+        <form id="habit-form">
+          <input type="hidden" id="habit-id" />
+          <label for="habit-name">Name *</label>
+          <input type="text" id="habit-name" required placeholder="e.g. Morning Run" />
+          <label for="habit-desc">Description</label>
+          <input type="text" id="habit-desc" placeholder="Optional" />
+          <label for="habit-color">Color</label>
+          <input type="color" id="habit-color" value="#60a5fa" />
+          <div class="modal-actions">
+            <button type="button" id="modal-cancel">Cancel</button>
+            <button type="submit" id="modal-save">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-overlay" class="hidden">
+      <div id="detail-modal">
+        <button id="detail-close">&#x2715;</button>
+        <div id="detail-color-bar"></div>
+        <h2 id="detail-name"></h2>
+        <p id="detail-desc"></p>
+        <div class="streak-stats">
+          <div class="stat">
+            <span class="stat-value" id="detail-current-streak">&#8212;</span>
+            <span class="stat-label">Current Streak</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="detail-longest-streak">&#8212;</span>
+            <span class="stat-label">Longest Streak</span>
+          </div>
+        </div>
+        <h3>History</h3>
+        <ul id="detail-history"></ul>
+        <div class="detail-actions">
+          <button id="detail-edit">Edit</button>
+          <button id="detail-delete" class="danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

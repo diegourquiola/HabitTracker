@@ -1,0 +1,164 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+#app { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+header h1 { font-size: 1.5rem; font-weight: 700; flex: 1; }
+#today-date { color: #64748b; font-size: 0.9rem; }
+#add-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+#add-btn:hover { background: #2563eb; }
+
+/* Habit Cards */
+.habit-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.habit-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.habit-info { flex: 1; min-width: 0; }
+.habit-info h3 { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.habit-info .streak { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+
+.habit-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid #cbd5e1;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.habit-checkbox.checked {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: white;
+}
+.habit-checkbox.checked::after { content: "\2713"; font-size: 14px; font-weight: 700; }
+
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+  padding: 3rem 0;
+  font-size: 1rem;
+}
+
+/* Modal */
+.hidden { display: none !important; }
+
+#modal-overlay, #detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#modal, #detail-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: min(480px, 90vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+#modal h2, #detail-modal h2 { margin-bottom: 1.25rem; }
+
+#habit-form label { display: block; font-size: 0.85rem; font-weight: 600; margin: 0.75rem 0 0.3rem; color: #475569; }
+#habit-form input[type="text"] {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+#habit-form input[type="color"] { height: 36px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; width: 60px; }
+
+.modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.25rem; }
+.modal-actions button {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+#modal-cancel { background: #f1f5f9; color: #475569; }
+#modal-save { background: #3b82f6; color: white; }
+#modal-save:hover { background: #2563eb; }
+
+/* Detail Modal */
+#detail-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #64748b;
+}
+#detail-color-bar { height: 6px; border-radius: 4px; margin-bottom: 1rem; }
+#detail-desc { color: #64748b; font-size: 0.9rem; margin-top: 0.25rem; margin-bottom: 1rem; }
+
+.streak-stats { display: flex; gap: 2rem; margin-bottom: 1.25rem; }
+.stat { display: flex; flex-direction: column; align-items: center; }
+.stat-value { font-size: 2rem; font-weight: 700; color: #3b82f6; }
+.stat-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+
+#detail-history { list-style: none; max-height: 200px; overflow-y: auto; margin-top: 0.5rem; }
+#detail-history li { font-size: 0.9rem; padding: 0.3rem 0; border-bottom: 1px solid #f1f5f9; color: #475569; }
+
+.detail-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.detail-actions button {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+#detail-edit { background: #f1f5f9; color: #475569; }
+button.danger { background: #fee2e2; color: #dc2626; }
+button.danger:hover { background: #fecaca; }
