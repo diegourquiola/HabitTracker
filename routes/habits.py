@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 from datetime import date
 from database import get_db
+from streaks import current_streak
 
 habits_bp = Blueprint("habits", __name__, url_prefix="/api")
 
@@ -17,6 +18,10 @@ def list_habits():
                 (h["id"], today)
             ).fetchone()
             row["completed_today"] = completed is not None
+            dates = [r["completed_date"] for r in conn.execute(
+                "SELECT completed_date FROM completions WHERE habit_id=?", (h["id"],)
+            ).fetchall()]
+            row["current_streak"] = current_streak(dates, today)
             result.append(row)
     return jsonify(result)
 
@@ -36,6 +41,7 @@ def create_habit():
         habit_id = cur.lastrowid
         habit = dict(conn.execute("SELECT * FROM habits WHERE id=?", (habit_id,)).fetchone())
     habit["completed_today"] = False
+    habit["current_streak"] = 0
     return jsonify(habit), 201
 
 @habits_bp.route("/habits/<int:habit_id>", methods=["PUT"])
